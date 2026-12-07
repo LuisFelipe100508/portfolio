@@ -25,9 +25,13 @@ class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
         queryset = Project.objects.filter(published=True).prefetch_related(
             "technologies"
         )
-        tech = self.request.query_params.get("tech")
-        if self.action == "list" and tech:
-            queryset = queryset.filter(technologies__slug=tech)
+        if self.action == "list":
+            tech = self.request.query_params.get("tech")
+            if tech:
+                queryset = queryset.filter(technologies__slug=tech)
+
+            if self.request.query_params.get("destaque") == "true":
+                queryset = queryset.filter(featured=True)
         return queryset
 
     def get_serializer_class(self):
