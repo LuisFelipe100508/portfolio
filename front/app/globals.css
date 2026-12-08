@@ -57,7 +57,9 @@
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
 }
-
+html {
+  scroll-behavior: smooth;
+}
 /* ---------- Base ---------- */
 body {
   background: var(--background);
