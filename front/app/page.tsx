@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import ProjectsGrid from "@/components/ProjectsGrid";
 import Section from "@/components/Section";
 import { fallbackProjects } from "@/lib/fallback";
 
@@ -19,13 +20,9 @@ export default function Home() {
         <Section
           id="projetos"
           title="Projetos"
-          description="Em construção: grade de cards com filtro por tecnologia."
+          description="Cada projeto terá um estudo de caso com problema, solução e decisões técnicas."
         >
-          <ul className="list-disc space-y-1 pl-5 text-muted">
-            {fallbackProjects.map((projeto) => (
-              <li key={projeto.slug}>{projeto.title}</li>
-            ))}
-          </ul>
+          <ProjectsGrid projects={fallbackProjects} />
         </Section>
 
         <Section
