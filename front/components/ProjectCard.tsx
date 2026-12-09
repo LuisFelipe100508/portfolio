@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Project } from "@/lib/types";
 
 type ProjectCardProps = {
@@ -6,14 +8,21 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="glass flex h-full flex-col rounded-2xl p-6 transition-transform hover:-translate-y-1">
+    <article className="glass relative flex h-full flex-col rounded-2xl p-6 transition-transform hover:-translate-y-1">
       {project.featured && (
         <span className="mb-3 w-fit rounded-full bg-accent-gradient px-3 py-1 text-xs font-semibold text-on-accent">
           Destaque
         </span>
       )}
 
-      <h3 className="font-display text-xl font-bold">{project.title}</h3>
+      <h3 className="font-display text-xl font-bold">
+        <Link
+          href={`/projetos/${project.slug}`}
+          className="after:absolute after:inset-0 after:rounded-2xl"
+        >
+          {project.title}
+        </Link>
+      </h3>
       <p className="mt-2 flex-1 text-muted">{project.summary}</p>
 
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tecnologias">
@@ -27,8 +36,15 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </ul>
 
+      <p
+        aria-hidden="true"
+        className="mt-5 text-sm font-semibold text-accent-violet"
+      >
+        Ver estudo de caso →
+      </p>
+
       {(project.github_url || project.demo_url) && (
-        <div className="mt-5 flex gap-4 text-sm font-semibold">
+        <div className="relative z-10 mt-3 flex gap-4 text-sm font-semibold">
           {project.github_url && (
             <a
               href={project.github_url}

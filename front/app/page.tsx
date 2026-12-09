@@ -1,42 +1,51 @@
-import Header from "@/components/Header";
+import Link from "next/link";
+
+import Button from "@/components/Button";
 import Hero from "@/components/Hero";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import Section from "@/components/Section";
-import { fallbackProjects } from "@/lib/fallback";
+import { siteConfig } from "@/lib/content";
+import { getProjects } from "@/lib/projects";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+  const featured = projects.filter((project) => project.featured);
+  const shown = (featured.length > 0 ? featured : projects).slice(0, 3);
+
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
+      <Hero />
 
-        <Section
-          id="sobre"
-          title="Sobre mim"
-          description="Em construção: aqui entra a minha trajetória, do suporte de TI ao desenvolvimento full stack."
-        />
+      <Section
+        id="destaques"
+        title="Projetos em destaque"
+        description="Uma amostra do que venho construindo. Cada projeto tem um estudo de caso completo."
+      >
+        <ProjectsGrid projects={shown} />
+        <div className="mt-8">
+          <Button href="/projetos" variant="secondary">
+            Ver todos os projetos
+          </Button>
+        </div>
+      </Section>
 
-        <Section
-          id="projetos"
-          title="Projetos"
-          description="Cada projeto terá um estudo de caso com problema, solução e decisões técnicas."
-        >
-          <ProjectsGrid projects={fallbackProjects} />
-        </Section>
-
-        <Section
-          id="habilidades"
-          title="Habilidades"
-          description="Em construção: visual interativo das minhas habilidades."
-        />
-
-        <Section
-          id="contato"
-          title="Contato"
-          description="Em construção: formulário seguro e links de LinkedIn e GitHub."
-        />
-      </main>
+      <Section id="explorar" title="Explore o site">
+        <ul className="grid gap-6 sm:grid-cols-2">
+          {siteConfig.explore.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="glass block h-full rounded-2xl p-6 transition-transform hover:-translate-y-1"
+              >
+                <h3 className="font-display text-xl font-bold">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-muted">{item.description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </>
   );
 }

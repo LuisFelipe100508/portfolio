@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/content";
 
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
+import NavLinks from "./NavLinks";
 
 export default function Header() {
   return (
@@ -18,21 +19,7 @@ export default function Header() {
           <span className="hidden sm:inline"> Luis Felipe</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-6 text-sm">
-            {siteConfig.nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-muted transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
+        <NavLinks items={siteConfig.nav} />
         <MobileMenu items={siteConfig.nav} />
       </Container>
     </header>

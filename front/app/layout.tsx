@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+
+import Header from "@/components/Header";
+
 import "./globals.css";
 
 const inter = Inter({
@@ -15,7 +18,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Luis Felipe Silva | Desenvolvedor Full Stack",
+  title: {
+    default: "Luis Felipe Silva | Desenvolvedor Full Stack",
+    template: "%s | Luis Felipe Silva",
+  },
   description:
     "Portfólio de Luis Felipe Silva, desenvolvedor full stack em formação, com projetos em Python, Django, React e Next.js.",
 };
@@ -27,7 +33,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:font-semibold"
+        >
+          Pular para o conteúdo
+        </a>
+        <Header />
+        <main id="conteudo">{children}</main>
+      </body>
     </html>
   );
 }

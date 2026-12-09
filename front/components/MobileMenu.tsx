@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type NavItem = {
-  label: string;
-  href: string;
-};
+import { isActive } from "@/lib/utils";
+import type { NavItem } from "@/lib/types";
 
 type MobileMenuProps = {
   items: NavItem[];
@@ -14,6 +13,7 @@ type MobileMenuProps = {
 
 export default function MobileMenu({ items }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   // Enquanto o menu estiver aberto, a tecla Esc o fecha.
   useEffect(() => {
@@ -63,17 +63,23 @@ export default function MobileMenu({ items }: MobileMenuProps) {
         }`}
       >
         <ul className="flex flex-col px-6 py-2">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 text-lg text-muted hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {items.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`block py-3 text-lg hover:text-foreground ${
+                    active ? "font-semibold text-foreground" : "text-muted"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

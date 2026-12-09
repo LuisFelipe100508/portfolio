@@ -36,3 +36,8 @@ export type Skill = {
   category_label: string;
   level: number;
 };
+
+export type NavItem = {
+  label: string;
+  href: string;
+};
