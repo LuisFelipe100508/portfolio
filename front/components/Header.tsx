@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/content";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
 import NavLinks from "./NavLinks";
+import SettingsPanel from "./SettingsPanel";
 
 export default function Header() {
   return (
@@ -19,8 +20,11 @@ export default function Header() {
           <span className="hidden sm:inline"> Luis Felipe</span>
         </Link>
 
-        <NavLinks items={siteConfig.nav} />
-        <MobileMenu items={siteConfig.nav} />
+        <div className="flex items-center gap-2 sm:gap-4">
+          <NavLinks items={siteConfig.nav} />
+          <SettingsPanel />
+          <MobileMenu items={siteConfig.nav} />
+        </div>
       </Container>
     </header>
   );

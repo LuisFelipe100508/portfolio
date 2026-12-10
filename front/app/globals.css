@@ -1,45 +1,100 @@
 @import "tailwindcss";
 
-/* ---------- Tokens de design: modo claro (padrão) ---------- */
+/* ---------- Tokens: uma declaração por cor (claro, escuro) ---------- */
 :root {
   color-scheme: light dark;
+  --content-width: 64rem;
 
-  --background: #f8fafc;
-  --surface: rgb(255 255 255 / 0.7);
-  --foreground: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
+  --background: light-dark(#f8fafc, #0b1020);
+  --surface: light-dark(rgb(255 255 255 / 0.7), rgb(18 24 48 / 0.7));
+  --foreground: light-dark(#0f172a, #e6e9f5);
+  --muted: light-dark(#475569, #a3aacb);
+  --border: light-dark(#e2e8f0, #232a4a);
+  --on-accent: light-dark(#ffffff, #0b1020);
 
-  --accent-cyan: #0e7490;
-  --accent-violet: #6d28d9;
-
-  --gradient-from: #0e7490;
-  --gradient-to: #6d28d9;
-  --on-accent: #ffffff;
-
-  --glow-cyan: #06b6d4;
-  --glow-violet: #8b5cf6;
+  /* Cor de destaque padrão: Aurora */
+  --accent-primary: light-dark(#0e7490, #22d3ee);
+  --accent-secondary: light-dark(#6d28d9, #a78bfa);
+  --gradient-from: light-dark(#0e7490, #22d3ee);
+  --gradient-to: light-dark(#6d28d9, #a78bfa);
+  --glow-1: light-dark(#06b6d4, #22d3ee);
+  --glow-2: light-dark(#8b5cf6, #8b5cf6);
 }
 
-/* ---------- Modo escuro: segue a preferência do sistema ---------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1020;
-    --surface: rgb(18 24 48 / 0.7);
-    --foreground: #e6e9f5;
-    --muted: #a3aacb;
-    --border: #232a4a;
+/* ---------- Tema escolhido pelo visitante ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 
-    --accent-cyan: #22d3ee;
-    --accent-violet: #a78bfa;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
 
-    --gradient-from: #22d3ee;
-    --gradient-to: #a78bfa;
-    --on-accent: #0b1020;
+/* ---------- Cores de destaque ---------- */
+:root[data-accent="ocean"] {
+  --accent-primary: light-dark(#1d4ed8, #60a5fa);
+  --accent-secondary: light-dark(#0f766e, #2dd4bf);
+  --gradient-from: light-dark(#1d4ed8, #60a5fa);
+  --gradient-to: light-dark(#0f766e, #2dd4bf);
+  --glow-1: light-dark(#3b82f6, #60a5fa);
+  --glow-2: light-dark(#14b8a6, #2dd4bf);
+}
 
-    --glow-cyan: #22d3ee;
-    --glow-violet: #8b5cf6;
-  }
+:root[data-accent="sunset"] {
+  --accent-primary: light-dark(#c2410c, #fb923c);
+  --accent-secondary: light-dark(#be123c, #fb7185);
+  --gradient-from: light-dark(#c2410c, #fb923c);
+  --gradient-to: light-dark(#be123c, #fb7185);
+  --glow-1: light-dark(#f97316, #fb923c);
+  --glow-2: light-dark(#f43f5e, #fb7185);
+}
+
+:root[data-accent="forest"] {
+  --accent-primary: light-dark(#047857, #34d399);
+  --accent-secondary: light-dark(#4d7c0f, #a3e635);
+  --gradient-from: light-dark(#047857, #34d399);
+  --gradient-to: light-dark(#4d7c0f, #a3e635);
+  --glow-1: light-dark(#10b981, #34d399);
+  --glow-2: light-dark(#84cc16, #a3e635);
+}
+
+:root[data-accent="rose"] {
+  --accent-primary: light-dark(#be185d, #f472b6);
+  --accent-secondary: light-dark(#7e22ce, #c084fc);
+  --gradient-from: light-dark(#be185d, #f472b6);
+  --gradient-to: light-dark(#7e22ce, #c084fc);
+  --glow-1: light-dark(#ec4899, #f472b6);
+  --glow-2: light-dark(#a855f7, #c084fc);
+}
+
+/* ---------- Layout escolhido pelo visitante ---------- */
+html[data-text="sm"] {
+  font-size: 93.75%;
+}
+
+html[data-text="lg"] {
+  font-size: 112.5%;
+}
+
+html[data-density="compact"] {
+  --spacing: 0.225rem;
+}
+
+html[data-density="spacious"] {
+  --spacing: 0.275rem;
+}
+
+html[data-width="narrow"] {
+  --content-width: 48rem;
+}
+
+html[data-width="wide"] {
+  --content-width: 80rem;
+}
+
+/* Projetos em lista: uma coluna só */
+html[data-projects="list"] .projects-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ---------- Tokens expostos como utilitários do Tailwind ---------- */
@@ -49,18 +104,20 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-violet: var(--accent-violet);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
   --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
 }
+
+/* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
 }
-/* ---------- Base ---------- */
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -76,19 +133,19 @@ body::before {
   background:
     radial-gradient(
       40rem 30rem at 15% -10%,
-      color-mix(in srgb, var(--glow-cyan) 22%, transparent),
+      color-mix(in srgb, var(--glow-1) 22%, transparent),
       transparent 70%
     ),
     radial-gradient(
       36rem 28rem at 90% 0%,
-      color-mix(in srgb, var(--glow-violet) 20%, transparent),
+      color-mix(in srgb, var(--glow-2) 20%, transparent),
       transparent 70%
     );
 }
 
 /* Foco visível para quem navega pelo teclado */
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
@@ -119,7 +176,18 @@ body::before {
   );
 }
 
-/* ---------- Respeita quem pede menos movimento ---------- */
+/* ---------- Efeitos visuais simples (escolha do visitante) ---------- */
+html[data-effects="simple"] body::before {
+  display: none;
+}
+
+html[data-effects="simple"] .glass {
+  background: var(--background);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Menos movimento: pelo sistema ou pela escolha do visitante ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -129,4 +197,43 @@ body::before {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Amostras de cor do painel de configurações ---------- */
+.swatch {
+  background-image: linear-gradient(135deg, var(--sw-from), var(--sw-to));
+}
+
+.swatch[data-accent="aurora"] {
+  --sw-from: #22d3ee;
+  --sw-to: #a78bfa;
+}
+
+.swatch[data-accent="ocean"] {
+  --sw-from: #60a5fa;
+  --sw-to: #2dd4bf;
+}
+
+.swatch[data-accent="sunset"] {
+  --sw-from: #fb923c;
+  --sw-to: #fb7185;
+}
+
+.swatch[data-accent="forest"] {
+  --sw-from: #34d399;
+  --sw-to: #a3e635;
+}
+
+.swatch[data-accent="rose"] {
+  --sw-from: #f472b6;
+  --sw-to: #c084fc;
 }
