@@ -41,3 +41,11 @@ export type NavItem = {
   label: string;
   href: string;
 };
+
+export type TimelineEntry = {
+  kind: "education" | "work";
+  period: string;
+  title: string;
+  organization: string;
+  description: string;
+};
