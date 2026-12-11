@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import Container from "@/components/Container";
 import { getProject, getProjects } from "@/lib/projects";
+import { siteConfig } from "@/lib/content";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -22,7 +23,21 @@ export async function generateMetadata({
 
   if (!project) return { title: "Projeto não encontrado" };
 
-  return { title: project.title, description: project.summary };
+  const path = `/projetos/${project.slug}`;
+
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      siteName: siteConfig.name,
+      title: project.title,
+      description: project.summary,
+      url: path,
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

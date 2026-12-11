@@ -3,6 +3,8 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { siteConfig } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import { preferencesInitScript } from "@/lib/preferences";
 
 import "./globals.css";
@@ -20,12 +22,21 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Luis Felipe Silva | Desenvolvedor Full Stack",
     template: "%s | Luis Felipe Silva",
   },
   description:
     "Portfólio de Luis Felipe Silva, desenvolvedor full stack em formação, com projetos em Python, Django, React e Next.js.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: siteConfig.name,
+    title: "Luis Felipe Silva | Desenvolvedor Full Stack",
+    description:
+      "Portfólio de Luis Felipe Silva, desenvolvedor full stack em formação, com projetos em Python, Django, React e Next.js.",
+  },
 };
 
 export default function RootLayout({

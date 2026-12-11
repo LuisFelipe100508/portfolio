@@ -19,8 +19,8 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
     <>
       <PageHeader
         eyebrow="Ops"
-        title="Algo deu errado"
-        description="Não foi possível carregar esta página agora. Tente novamente em instantes."
+        title="Não foi possível carregar esta página"
+        description="O servidor pode estar acordando, o que leva alguns segundos. Aguarde um instante e tente novamente."
       />
       <Container className="pb-24">
         <button
