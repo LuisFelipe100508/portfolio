@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import Container from "@/components/Container";
 import PageHeader from "@/components/PageHeader";
-import ProjectsGrid from "@/components/ProjectsGrid";
+import ProjectsExplorer from "@/components/ProjectsExplorer";
 import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
+  const featuredCount = projects.filter((project) => project.featured).length;
 
   return (
     <>
@@ -22,7 +23,11 @@ export default async function ProjectsPage() {
         description="Cada projeto tem uma página com o problema que resolve, a solução, as decisões técnicas e os resultados."
       />
       <Container className="pb-24">
-        <ProjectsGrid projects={projects} />
+        <p className="mb-6 text-sm text-muted">
+          {projects.length} {projects.length === 1 ? "projeto" : "projetos"},{" "}
+          {featuredCount} em destaque
+        </p>
+        <ProjectsExplorer projects={projects} />
       </Container>
     </>
   );

@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Tailwind CSS 4 processado pelo loader oficial do Turbopack.
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +10,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Outras opções entram aqui (cabeçalhos de segurança, na Fase 5).
 };
 
 export default nextConfig;

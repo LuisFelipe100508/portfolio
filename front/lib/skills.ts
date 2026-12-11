@@ -1,9 +1,16 @@
+import { z } from "zod";
+
+import { apiGet } from "./api";
 import { fallbackSkills } from "./fallback";
+import { skillSchema } from "./schemas";
 import type { Skill } from "./types";
 
-// Camada de acesso aos dados. Hoje lê o arquivo de fallback.
-// Na Fase 3, só este arquivo muda para buscar na API do Django.
-
+// Habilidades: API em primeiro lugar, fallback se ela falhar.
 export async function getSkills(): Promise<Skill[]> {
-  return fallbackSkills;
+  try {
+    return await apiGet("/api/skills/", z.array(skillSchema));
+  } catch (error) {
+    console.warn("[habilidades] API indisponível, usando o fallback:", error);
+    return fallbackSkills;
+  }
 }
