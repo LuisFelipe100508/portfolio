@@ -191,7 +191,8 @@ html[data-effects="simple"] .glass {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -201,7 +202,8 @@ html[data-effects="simple"] .glass {
 
 html[data-motion="reduce"] *,
 html[data-motion="reduce"] *::before,
-html[data-motion="reduce"] *::after {
+html[data-motion="reduce"] *::after,
+html[data-motion="reduce"] *::backdrop {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
@@ -236,4 +238,65 @@ html[data-motion="reduce"] *::after {
 .swatch[data-accent="rose"] {
   --sw-from: #f472b6;
   --sw-to: #c084fc;
+}
+
+/* ---------- Animação de entrada (Hero e títulos das páginas) ---------- */
+@theme {
+  --animate-enter: enter 0.6s ease-out both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---------- Gaveta de configurações: desliza da direita ---------- */
+.drawer {
+  translate: 100% 0;
+  transition:
+    translate 0.3s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.drawer[open] {
+  translate: 0 0;
+}
+
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+
+.drawer::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition:
+    background-color 0.3s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+@starting-style {
+  .drawer[open]::backdrop {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+/* ---------- Impressão e PDF: tudo visível, sem esperar a rolagem ---------- */
+@media print {
+  [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

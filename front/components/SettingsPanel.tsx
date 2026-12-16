@@ -70,7 +70,7 @@ export default function SettingsPanel() {
           // Clique no fundo escurecido (fora da gaveta) fecha o painel.
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md border-l border-border bg-background p-0 text-foreground backdrop:bg-black/30"
+          className="drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md border-l border-border bg-background p-0 text-foreground"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-border px-6 py-4">
