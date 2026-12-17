@@ -26,7 +26,7 @@ export default function FilterChips<T extends string>({
             type="button"
             aria-pressed={pressed}
             onClick={() => onChange(option.value)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition duration-150 active:scale-95 ${
               pressed
                 ? "bg-accent-gradient text-on-accent"
                 : "border border-border text-muted hover:text-foreground"

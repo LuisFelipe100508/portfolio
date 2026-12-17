@@ -45,7 +45,7 @@ export default function SettingsPanel() {
         aria-haspopup="dialog"
         aria-label="Abrir configurações de aparência"
         onClick={() => dialogRef.current?.showModal()}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border transition duration-150 hover:border-accent-primary active:scale-95"
       >
         <svg
           width="22"

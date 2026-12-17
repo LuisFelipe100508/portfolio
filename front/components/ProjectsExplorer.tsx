@@ -55,7 +55,8 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       )}
 
       <p aria-live="polite" className="sr-only">
-        Mostrando {visible.length} projetos
+                Mostrando {visible.length}{" "}
+                {visible.length === 1 ? "projeto" : "projetos"}
       </p>
 
       <div className={technologies.length > 1 ? "mt-8" : ""}>

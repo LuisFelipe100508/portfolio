@@ -8,7 +8,7 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="glass relative flex h-full flex-col rounded-2xl p-6 transition-transform hover:-translate-y-1">
+    <article className="glass group relative flex h-full flex-col rounded-2xl p-6 transition-transform hover:-translate-y-1">
       {project.featured && (
         <span className="mb-3 w-fit rounded-full bg-accent-gradient px-3 py-1 text-xs font-semibold text-on-accent">
           Destaque
@@ -38,9 +38,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <p
         aria-hidden="true"
-        className="mt-5 text-sm font-semibold text-accent-violet"
+        className="mt-5 text-sm font-semibold text-accent-secondary"
       >
-        Ver estudo de caso →
+        Ver estudo de caso{" "}
+        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+          →
+        </span>
       </p>
 
       {(project.github_url || project.demo_url) && (
@@ -50,7 +53,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.github_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent-cyan hover:underline"
+              className="text-accent-primary hover:underline"
             >
               GitHub<span className="sr-only"> (abre em nova aba)</span>
             </a>
@@ -60,7 +63,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.demo_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent-cyan hover:underline"
+              className="text-accent-primary hover:underline"
             >
               Demo<span className="sr-only"> (abre em nova aba)</span>
             </a>
